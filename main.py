@@ -130,7 +130,7 @@ def main() -> int:
     except IsADirectoryError as error:
         print(f"Ошибка: {error}")
         logging.error(f"Вместо файла указана папка: {error}")
-        return 2
+        return 1
     except UnicodeDecodeError as error:
         print("Ошибка: неправильный формат файла")
         logging.error(f"Ошибка формата файла: {error}")
@@ -156,7 +156,7 @@ def main() -> int:
         except PermissionError as error:
             print(f"Ошибка записи: {error}")
             logging.error(f"Нет прав на запись: {error}")
-            exit(2)
+            return 2
 
     elif args.mode == "analyze":
         analyze_ingredients(ingredients, operations)

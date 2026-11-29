@@ -1,3 +1,7 @@
+"""Пакет для обработки и анализа рецептов."""
+
+__version__ = "1.0.0"
+
 from .factories import (
     create_slicer,
     create_marinator,

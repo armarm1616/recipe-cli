@@ -76,4 +76,5 @@ python -m unittest discover tests -v
 MIT.
 
 ## Автор
+Арман, группа ИТ-3
 Учебный проект по Python.

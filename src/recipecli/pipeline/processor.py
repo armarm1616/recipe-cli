@@ -1,5 +1,7 @@
+import logging
 from typing import Callable
 
+logger = logging.getLogger("recipecli")
 
 class Pipeline:
     """Выполняет последовательность операций над ингредиентами."""
@@ -10,6 +12,7 @@ class Pipeline:
         """Последовательно обрабатывает ингредиенты."""
         for operation in self.operations:
             ingredients = operation(ingredients)
+            logger.debug(f"Шаг {operation.__name__}: ингредиентов {len(ingredients)}")
         return ingredients
 
     def __len__(self) -> int:

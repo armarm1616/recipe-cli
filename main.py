@@ -89,7 +89,7 @@ def create_operations(args):
     if args.temperature is not None:
         operations.append(create_heater(args.temperature))
     if not operations:
-        print("Предупреждение: параметры обработки не заданы")
+        logger.warning("Параметры обработки не заданы")
     return operations
 
 def process_ingredients(ingredients, operations, verbose=False):
@@ -98,7 +98,7 @@ def process_ingredients(ingredients, operations, verbose=False):
     for operation in pipeline:
         result = operation(result)
         if verbose:
-            print(f"После {operation.__name__}: {result}")
+            logger.debug(f"После {operation.__name__}: {result}")
     return result
 
 def write_ingredients(file_path, ingredients):
@@ -110,8 +110,8 @@ def analyze_ingredients(ingredients, operations):
     recipe = Recipe(ingredients)
     for operation in operations:
         recipe(operation)
-    print("История операций:", recipe.history())
-    print("Количество ингредиентов:", len(recipe))
+    logger.info(f"История операций: {recipe.history()}")
+    logger.info(f"Количество ингредиентов: {len(recipe)}")
 
 def main() -> int:
     args = parse_args()
@@ -121,38 +121,32 @@ def main() -> int:
     try:
         ingredients = read_ingredients(args.input)
     except FileNotFoundError as error:
-        print(f"Ошибка: {error}")
-        logging.error(f"Файл не найден: {error}")
+        logger.error(f"Файл не найден: {error}")
         return 1
     except IsADirectoryError as error:
-        print(f"Ошибка: {error}")
-        logging.error(f"Вместо файла указана папка: {error}")
+        logger.error(f"Вместо файла указана папка: {error}")
         return 1
     except UnicodeDecodeError as error:
-        print("Ошибка: неправильный формат файла")
-        logging.error(f"Ошибка формата файла: {error}")
+        logger.error(f"Неправильный формат файла: {error}")
         return 3
-    logging.info(f"Файл успешно прочитан: {args.input}")
+    logger.info(f"Файл успешно прочитан: {args.input}")
 
     if not ingredients:
-        print("Предупреждение: входной файл пустой")
-        logging.warning("Входной файл пустой")
+        logger.warning("Входной файл пустой")
 
     operations = create_operations(args)
-    logging.info(f"Выбран режим работы: {args.mode}")
-    logging.info(f"Количество операций обработки: {len(operations)}")
-    logging.info(f"Количество ингредиентов: {len(ingredients)}")
+    logger.info(f"Выбран режим работы: {args.mode}")
+    logger.info(f"Количество операций обработки: {len(operations)}")
+    logger.info(f"Количество ингредиентов: {len(ingredients)}")
 
     if args.mode == "process":
         result = process_ingredients(ingredients, operations, args.verbose)
         print(result)
         try:
             write_ingredients(args.output, result)
-            print("Результат сохранён!")
-            logging.info(f"Результат сохранён в файл: {args.output}")
+            logger.info(f"Результат сохранён в файл: {args.output}")
         except PermissionError as error:
-            print(f"Ошибка записи: {error}")
-            logging.error(f"Нет прав на запись: {error}")
+            logger.error(f"Нет прав на запись: {error}")
             return 2
 
     elif args.mode == "analyze":

@@ -1,3 +1,4 @@
+from recipecli.logger import setup_logging
 import argparse
 import logging
 from pathlib import Path
@@ -10,12 +11,7 @@ from recipecli import (
     Pipeline
 )
 
-logging.basicConfig(
-    filename="data/app.log",
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-    encoding="utf-8"
-)
+logger = logging.getLogger("recipecli")
 
 def parse_args():
     parser = argparse.ArgumentParser(
@@ -119,7 +115,8 @@ def analyze_ingredients(ingredients, operations):
 
 def main() -> int:
     args = parse_args()
-    logging.info("Программа запущена")
+    logger = setup_logging(Path("data/app.log"), args.verbose)
+    logger.info("Программа запущена")
 
     try:
         ingredients = read_ingredients(args.input)

@@ -1,0 +1,5 @@
+﻿slicer: 0.2599 sec per 1000 calls (259.9 us per call)
+marinator: 0.1751 sec per 1000 calls (175.1 us per call)
+heater: 0.2920 sec per 1000 calls (292.0 us per call)
+Pipeline.process (3 operations): 0.7331 sec per 1000 calls (733.1 us per call)
+Recipe (analyze mode, 3 operations): 0.8458 sec per 1000 calls (845.8 us per call)

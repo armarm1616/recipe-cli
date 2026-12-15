@@ -5,3 +5,5 @@ venv/
 .idea/
 data/output.txt
 data/app.log
+*.prof
+*.out

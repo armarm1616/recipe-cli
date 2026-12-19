@@ -52,10 +52,31 @@ python main.py -i data/ingredients.txt --mode analyze --sauce tomato
 ```
 
 ## Тестирование
-```powershell
-$env:PYTHONPATH="src"
-python -m unittest discover tests -v
+
+Тесты написаны на pytest. Настройки лежат в `pytest.ini`, путь к пакету указывать вручную не нужно.
+
+```bash
+pip install -r requirements.txt
+pytest tests/ -v
 ```
+
+Только один файл:
+
+```bash
+pytest tests/test_factories.py -v
+```
+
+Всего 50 тестов: фабрики, декораторы, `Recipe`, `Pipeline`, граничные случаи, логирование и коды выхода CLI.
+
+## Покрытие кода
+
+```bash
+coverage run -m pytest tests/ -v
+coverage report -m
+coverage html
+```
+
+Папка `tests` исключена из подсчёта (`.coveragerc`). Общее покрытие: **98%**. Не покрыты 3 строки в `main.py`. Подробный отчёт и анализ — в `REPORT_COVERAGE.md`. HTML-отчёт открывается в `htmlcov/index.html`.
 
 ## Структура проекта
 - `src/recipecli` — основные модули программы.
